@@ -24,6 +24,7 @@ import os
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from json_sampling import select_json_files
+from tpu_device_steps import device_steps
 from trace_metric_utils import load_yaml, get_trace_types
 
 
@@ -325,20 +326,15 @@ def _calc_xla(directory: str) -> float:
             max_dur = max(e["dur"] for e in all_markers)
             step_events = [e for e in all_markers if e["dur"] > max_dur * 0.1]
 
-    # Fallback 2: device steps of vLLM-JAX/TPU traces ('jit_step_fun*' on the XLA Modules thread of TPU:0). Overlap is then
-    # computed on that one chip, with collectives identified by args.hlo_category (name can be generic, e.g. 'psum').
+    # Fallback 2: device steps of vLLM-JAX/TPU traces on TPU:0 (see tpu_device_steps.py). Overlap is then computed on
+    # that one chip, with collectives identified by args.hlo_category (name can be generic, e.g. 'psum'). Only the recorded
+    # op intervals are compared: an async collective's transfer between its -start and -done ops is not a recorded event.
     dev_chip = None
     if not step_events:
-        pid0 = next((e["pid"] for e in events if isinstance(e, dict) and e.get("ph") == "M" and e.get("name") == "process_name"
-                     and e.get("args", {}).get("name") == "/device:TPU:0"), None)
-        tids = {e.get("tid") for e in events if isinstance(e, dict) and e.get("ph") == "M" and e.get("name") == "thread_name"
-                and e.get("pid") == pid0 and e.get("args", {}).get("name") == "XLA Modules"}
-        if pid0 is not None and tids:
-            step_events = sorted([e for e in events if isinstance(e, dict) and e.get("ph") == "X" and e.get("pid") == pid0
-                                  and e.get("tid") in tids and str(e.get("name", "")).startswith("jit_step_fun")],
-                                 key=lambda e: e.get("ts", 0))
-            if step_events:
-                dev_chip = pid0
+        chip0 = device_steps(events).get(0)
+        if chip0:
+            dev_chip = chip0[0]
+            step_events = [{"ts": ts, "dur": dur} for ts, dur in chip0[1]]
 
     if not step_events:
         print(
@@ -364,7 +360,8 @@ def _calc_xla(directory: str) -> float:
         all_dur_events = [e for e in all_dur_events if e.get("pid") == dev_chip]
         inner = step_events   # profile windows have few steps: keep all of them
 
-    _COMM_CATS = {"all-reduce", "all-gather", "all-to-all", "reduce-scatter", "collective-permute", "ragged-all-to-all"}
+    _COMM_CATS = {"all-reduce", "all-gather", "all-to-all", "reduce-scatter", "collective-permute", "ragged-all-to-all",
+                  "collective-permute-start", "collective-permute-done"}
     total_overlap_us = 0.0
     total_comm_us = 0.0
     for step in inner:

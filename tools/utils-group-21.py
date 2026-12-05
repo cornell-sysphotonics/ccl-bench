@@ -139,7 +139,8 @@ def trace_events_to_df(trace) -> pd.DataFrame:
 
 # XLA/TPU traces put the collective kind in args.hlo_category while the event NAME can be generic (e.g. 'psum').
 # Looking at the name only misses almost all communication on TPU (found on vLLM-JAX v6e traces).
-HLO_COMM_CATEGORIES = {"all-reduce", "all-gather", "all-to-all", "reduce-scatter", "collective-permute", "ragged-all-to-all"}
+HLO_COMM_CATEGORIES = {"all-reduce", "all-gather", "all-to-all", "reduce-scatter", "collective-permute", "ragged-all-to-all",
+                       "collective-permute-start", "collective-permute-done"}
 
 
 def classify_row(name: str, cat: str, args=None) -> str:
