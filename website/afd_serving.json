@@ -1,0 +1,227 @@
+[
+ {
+  "config": "Colocated, fused EP v2",
+  "concurrency": 32,
+  "output_tokens_per_s": 2268,
+  "tpot_ms_p50": 13.2,
+  "ttft_ms_p50": 107,
+  "boots": 1,
+  "on_pareto_frontier": true
+ },
+ {
+  "config": "Colocated, fused EP v2",
+  "concurrency": 64,
+  "output_tokens_per_s": 3496,
+  "tpot_ms_p50": 17.0,
+  "ttft_ms_p50": 113,
+  "boots": 2,
+  "on_pareto_frontier": true
+ },
+ {
+  "config": "Colocated, fused EP v2",
+  "concurrency": 128,
+  "output_tokens_per_s": 5105,
+  "tpot_ms_p50": 23.3,
+  "ttft_ms_p50": 124,
+  "boots": 2,
+  "on_pareto_frontier": true
+ },
+ {
+  "config": "Colocated, fused EP v2",
+  "concurrency": 256,
+  "output_tokens_per_s": 6495,
+  "tpot_ms_p50": 36.4,
+  "ttft_ms_p50": 192,
+  "boots": 2,
+  "on_pareto_frontier": true
+ },
+ {
+  "config": "Colocated, fused EP v2",
+  "concurrency": 512,
+  "output_tokens_per_s": 7232,
+  "tpot_ms_p50": 54.0,
+  "ttft_ms_p50": 1808,
+  "boots": 2,
+  "on_pareto_frontier": true
+ },
+ {
+  "config": "Colocated, TP=4",
+  "concurrency": 32,
+  "output_tokens_per_s": 1983,
+  "tpot_ms_p50": 14.6,
+  "ttft_ms_p50": 166,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "Colocated, TP=4",
+  "concurrency": 64,
+  "output_tokens_per_s": 2842,
+  "tpot_ms_p50": 20.9,
+  "ttft_ms_p50": 172,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "Colocated, TP=4",
+  "concurrency": 128,
+  "output_tokens_per_s": 3944,
+  "tpot_ms_p50": 30.2,
+  "ttft_ms_p50": 235,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "Colocated, TP=4",
+  "concurrency": 256,
+  "output_tokens_per_s": 4855,
+  "tpot_ms_p50": 49.1,
+  "ttft_ms_p50": 273,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "Colocated, TP=4",
+  "concurrency": 512,
+  "output_tokens_per_s": 5318,
+  "tpot_ms_p50": 73.8,
+  "ttft_ms_p50": 2464,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "AFD SPMD + int8 experts",
+  "concurrency": 32,
+  "output_tokens_per_s": 1696,
+  "tpot_ms_p50": 16.2,
+  "ttft_ms_p50": 298,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "AFD SPMD + int8 experts",
+  "concurrency": 64,
+  "output_tokens_per_s": 2240,
+  "tpot_ms_p50": 26.0,
+  "ttft_ms_p50": 305,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "AFD SPMD + int8 experts",
+  "concurrency": 128,
+  "output_tokens_per_s": 2818,
+  "tpot_ms_p50": 42.3,
+  "ttft_ms_p50": 410,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "AFD SPMD + int8 experts",
+  "concurrency": 256,
+  "output_tokens_per_s": 3198,
+  "tpot_ms_p50": 75.4,
+  "ttft_ms_p50": 455,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "AFD SPMD + int8 experts",
+  "concurrency": 512,
+  "output_tokens_per_s": 3330,
+  "tpot_ms_p50": 120.5,
+  "ttft_ms_p50": 4004,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "AFD MPMD",
+  "concurrency": 32,
+  "output_tokens_per_s": 841,
+  "tpot_ms_p50": 35.2,
+  "ttft_ms_p50": 311,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "AFD MPMD",
+  "concurrency": 64,
+  "output_tokens_per_s": 1441,
+  "tpot_ms_p50": 41.2,
+  "ttft_ms_p50": 319,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "AFD MPMD",
+  "concurrency": 128,
+  "output_tokens_per_s": 2255,
+  "tpot_ms_p50": 52.3,
+  "ttft_ms_p50": 434,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "AFD MPMD",
+  "concurrency": 256,
+  "output_tokens_per_s": 2859,
+  "tpot_ms_p50": 83.1,
+  "ttft_ms_p50": 475,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "AFD MPMD",
+  "concurrency": 512,
+  "output_tokens_per_s": 3135,
+  "tpot_ms_p50": 125.6,
+  "ttft_ms_p50": 4174,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "AFD SPMD (bf16)",
+  "concurrency": 32,
+  "output_tokens_per_s": 1375,
+  "tpot_ms_p50": 21.1,
+  "ttft_ms_p50": 287,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "AFD SPMD (bf16)",
+  "concurrency": 64,
+  "output_tokens_per_s": 1304,
+  "tpot_ms_p50": 27.1,
+  "ttft_ms_p50": 3479,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "AFD SPMD (bf16)",
+  "concurrency": 128,
+  "output_tokens_per_s": 1308,
+  "tpot_ms_p50": 27.3,
+  "ttft_ms_p50": 7922,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "AFD SPMD (bf16)",
+  "concurrency": 256,
+  "output_tokens_per_s": 1334,
+  "tpot_ms_p50": 27.2,
+  "ttft_ms_p50": 19454,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "AFD SPMD (bf16)",
+  "concurrency": 512,
+  "output_tokens_per_s": 1348,
+  "tpot_ms_p50": 27.1,
+  "ttft_ms_p50": 44490,
+  "boots": 2,
+  "on_pareto_frontier": false
+ }
+]
