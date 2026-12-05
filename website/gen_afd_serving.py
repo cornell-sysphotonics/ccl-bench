@@ -36,7 +36,7 @@ section = f"""{BEGIN}
   <p>Colocated serving against attention-FFN disaggregation (AFD) on the same four chips. Each cell: output tokens/s,
   then median time per output token &middot; median time to first token. Green cells are on the throughput / time-per-token
   Pareto frontier.</p>
-  <img src="assets/afd_qwen3_30b_v6e4_pareto.png" alt="Throughput against time per output token for the five configurations"
+  <img src="assets/afd_qwen3_30b_v6e4_pareto.png" alt="Throughput against time per output token for the {len(configs)} configurations"
        style="max-width:min(100%,980px);height:auto;margin:8px 0 14px">
   <div class="lb-table-wrap">
     <table class="lb-table">
@@ -45,8 +45,9 @@ section = f"""{BEGIN}
     </table>
   </div>
   <p style="color:var(--muted);font-size:12px">Request rate 128/s, prefix caching off, max model length 1024, max 512 requests,
-  random prompts. Colocated TP=4 and AFD: mean of two boots. Colocated fused EP v2: earlier boots on the same load
-  (one boot at concurrency 32); colocated TP agrees within 0.1% between the two sets. AFD builds run a JAX-native
+  random prompts. Colocated TP=4 and AFD: mean of two boots. The other colocated configurations: earlier boots on the same load
+  (fused EP v2 and GMM EP have one boot at concurrency 32, the old fused kernel one boot throughout);
+  colocated TP agrees within 0.1% between the two sets. AFD builds run a JAX-native
   model; the colocated builds run the stock vLLM TPU model. &dagger; SPMD bf16 holds only about 41 requests (KV memory):
   the others wait, so its time per token is for a small batch.</p>
 </div>

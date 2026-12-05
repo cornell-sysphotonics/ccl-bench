@@ -90,6 +90,96 @@
   "on_pareto_frontier": false
  },
  {
+  "config": "Colocated, GMM EP",
+  "concurrency": 32,
+  "output_tokens_per_s": 2051,
+  "tpot_ms_p50": 14.2,
+  "ttft_ms_p50": 168,
+  "boots": 1,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "Colocated, GMM EP",
+  "concurrency": 64,
+  "output_tokens_per_s": 2966,
+  "tpot_ms_p50": 19.8,
+  "ttft_ms_p50": 175,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "Colocated, GMM EP",
+  "concurrency": 128,
+  "output_tokens_per_s": 4047,
+  "tpot_ms_p50": 29.5,
+  "ttft_ms_p50": 235,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "Colocated, GMM EP",
+  "concurrency": 256,
+  "output_tokens_per_s": 4845,
+  "tpot_ms_p50": 49.2,
+  "ttft_ms_p50": 276,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "Colocated, GMM EP",
+  "concurrency": 512,
+  "output_tokens_per_s": 5281,
+  "tpot_ms_p50": 74.5,
+  "ttft_ms_p50": 2487,
+  "boots": 2,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "Colocated, old fused kernel",
+  "concurrency": 32,
+  "output_tokens_per_s": 791,
+  "tpot_ms_p50": 33.5,
+  "ttft_ms_p50": 851,
+  "boots": 1,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "Colocated, old fused kernel",
+  "concurrency": 64,
+  "output_tokens_per_s": 1048,
+  "tpot_ms_p50": 53.8,
+  "ttft_ms_p50": 858,
+  "boots": 1,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "Colocated, old fused kernel",
+  "concurrency": 128,
+  "output_tokens_per_s": 1240,
+  "tpot_ms_p50": 95.9,
+  "ttft_ms_p50": 1148,
+  "boots": 1,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "Colocated, old fused kernel",
+  "concurrency": 256,
+  "output_tokens_per_s": 1335,
+  "tpot_ms_p50": 182.9,
+  "ttft_ms_p50": 1183,
+  "boots": 1,
+  "on_pareto_frontier": false
+ },
+ {
+  "config": "Colocated, old fused kernel",
+  "concurrency": 512,
+  "output_tokens_per_s": 1349,
+  "tpot_ms_p50": 300.9,
+  "ttft_ms_p50": 9958,
+  "boots": 1,
+  "on_pareto_frontier": false
+ },
+ {
   "config": "AFD SPMD + int8 experts",
   "concurrency": 32,
   "output_tokens_per_s": 1696,
