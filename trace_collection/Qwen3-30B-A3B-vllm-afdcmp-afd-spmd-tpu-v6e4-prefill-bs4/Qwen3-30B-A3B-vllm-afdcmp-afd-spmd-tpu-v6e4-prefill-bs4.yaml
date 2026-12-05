@@ -2,6 +2,7 @@ version: 1
 description: >
   Qwen/Qwen3-30B-A3B on one TPU v6e VM (4 chips), vLLM TPU (JAX): attention-FFN disaggregation (AFD), attention on devices 0-1 (tensor parallel), experts on devices 2-3 (expert parallel), one SPMD program, bf16 expert partial sums, JAX-native Qwen3 MoE model (our overlay).
   Profiled window: prefill, 4 requests x 512 tokens (one 2048-token step plus the step that follows)
+  Overlap between groups (measured from this trace): attention and expert chips compute at the same time for 3.2% of the time either group is computing.
 hf_url: https://huggingface.co/Qwen/Qwen3-30B-A3B
 trace_url: https://drive.google.com/drive/folders/1AdK2gNfhYss9KW0f9xDx9Jvr4Gnhy66Y?usp=sharing  # subfolder: Qwen3-30B-A3B-vllm-afdcmp-afd-spmd-tpu-v6e4-prefill-bs4/
 contributor: Team3

@@ -13,6 +13,7 @@ for comparing colocated serving with attention-FFN disaggregation. Run `20261205
 - Device events are on the `/device:TPU:<n>` processes. Timestamps are microseconds.
 - A step is split over many XLA modules. It starts with `jit_embed*` and ends with `jit_final_norm*` on the same chip; that span includes the gaps between the programs of one step.
 - In this trace, attention programs run on `/device:TPU:` [0, 2] and expert programs on [1, 3].
+- Overlap between groups (measured from this trace): attention and expert chips compute at the same time for 1.2% of the time either group is computing.
 - `profile_manifest.json`: workload shape and wall-clock latency of the profiled call.
 - `avg_step_time` and `compute_comm_overlap` need our TPU metric fixes for these traces.
 
@@ -25,6 +26,7 @@ for comparing colocated serving with attention-FFN disaggregation. Run `20261205
 - **Compare per step, not per trace.** Builds fit different numbers of steps into a window.
 - **Chips are not interchangeable** under AFD: attention and expert chips do different work, so a 4-chip average can mislead.
 - **One boot per build.** Colocated TP was traced on both VMs used; step module time at decode 64 and 128 agreed within 0.5%.
-- **`compute_comm_overlap` counts only overlapping recorded ops.** An async collective's transfer between its `-start`
-  and `-done` ops is not a recorded event, so 0 does not show that nothing overlapped.
+- **`compute_comm_overlap` = 0 does not mean AFD cannot overlap.** It compares compute and communication ops on one
+  chip. It cannot show attention chips and expert chips working at the same time, which is where AFD can overlap (see
+  the card description of each AFD build). It also compares recorded ops only, not a transfer in flight.
 - SPMD AFD `all-to-all` time probably includes waiting for the other chip pair (inferred, not measured directly).
