@@ -24,6 +24,7 @@ import os
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from json_sampling import select_json_files
+from tpu_device_steps import device_steps
 from trace_metric_utils import load_yaml, get_trace_types
 
 
@@ -325,6 +326,16 @@ def _calc_xla(directory: str) -> float:
             max_dur = max(e["dur"] for e in all_markers)
             step_events = [e for e in all_markers if e["dur"] > max_dur * 0.1]
 
+    # Fallback 2: device steps of vLLM-JAX/TPU traces on TPU:0 (see tpu_device_steps.py). Overlap is then computed on
+    # that one chip, with collectives identified by args.hlo_category (name can be generic, e.g. 'psum'). Only the recorded
+    # op intervals are compared: an async collective's transfer between its -start and -done ops is not a recorded event.
+    dev_chip = None
+    if not step_events:
+        chip0 = device_steps(events).get(0)
+        if chip0:
+            dev_chip = chip0[0]
+            step_events = [{"ts": ts, "dur": dur} for ts, dur in chip0[1]]
+
     if not step_events:
         print(
             f"[compute_comm_overlap/xla] No step events found in {json_files[0]}",
@@ -345,6 +356,12 @@ def _calc_xla(directory: str) -> float:
         and e.get("dur") is not None
     ]
 
+    if dev_chip is not None:
+        all_dur_events = [e for e in all_dur_events if e.get("pid") == dev_chip]
+        inner = step_events   # profile windows have few steps: keep all of them
+
+    _COMM_CATS = {"all-reduce", "all-gather", "all-to-all", "reduce-scatter", "collective-permute", "ragged-all-to-all",
+                  "collective-permute-start", "collective-permute-done"}
     total_overlap_us = 0.0
     total_comm_us = 0.0
     for step in inner:
@@ -363,6 +380,13 @@ def _calc_xla(directory: str) -> float:
             if s >= en:
                 continue
             name = e.get("name", "")
+            if dev_chip is not None:
+                cat = str((e.get("args") or {}).get("hlo_category", "")).lower()
+                if cat in _COMM_CATS:
+                    comm_ivs.append((s, en))
+                elif cat and cat not in ("async-start", "async-done", "async-update", "copy-start", "copy-done"):
+                    compute_ivs.append((s, en))
+                continue
             if _is_comm_xla(name):
                 comm_ivs.append((s, en))
             elif _is_xla_compute(name):
