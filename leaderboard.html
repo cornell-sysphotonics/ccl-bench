@@ -507,6 +507,38 @@ footer {
   colocated TP agrees within 0.1% between the two sets. AFD builds run a JAX-native
   model; the colocated builds run the stock vLLM TPU model. &dagger; SPMD bf16 holds only about 41 requests (KV memory):
   the others wait, so its time per token is for a small batch.</p>
+  <h4 style="margin:18px 0 6px">Short requests, large batches &middot; 128 in / 128 out</h4>
+  <div class="lb-table-wrap">
+    <table class="lb-table">
+      <thead><tr><th>Configuration</th><th>Hardware</th><th>Serving system</th><th class="th-metric">concurrency 512</th><th class="th-metric">concurrency 1024</th></tr></thead>
+      <tbody><tr><td class="wl-name-cell">Colocated, TP=4</td><td>TPU v6e-4 (4 chips)</td><td>vLLM TPU (JAX)</td><td class="td-metric"><b>7799</b> tok/s<br>61.1 ms &middot; 241 ms</td><td class="td-metric"><b>9430</b> tok/s<br>96.7 ms &middot; 503 ms</td></tr><tr><td class="wl-name-cell">AFD MPMD</td><td>TPU v6e-4 (4 chips)</td><td>vLLM TPU (JAX)</td><td class="td-metric"><b>5640</b> tok/s<br>85.0 ms &middot; 413 ms</td><td class="td-metric"><b>6333</b> tok/s<br>141.8 ms &middot; 1104 ms</td></tr><tr><td class="wl-name-cell">Colocated, TP=4, 8192 tokens per step</td><td>TPU v6e-4 (4 chips)</td><td>vLLM TPU (JAX)</td><td class="td-metric"><b>7619</b> tok/s<br>62.6 ms &middot; 253 ms</td><td class="td-metric"><b>8665</b> tok/s<br>109.7 ms &middot; 438 ms</td></tr><tr><td class="wl-name-cell">AFD MPMD, 8192 tokens per step</td><td>TPU v6e-4 (4 chips)</td><td>vLLM TPU (JAX)</td><td class="td-metric"><b>5249</b> tok/s<br>89.1 ms &middot; 874 ms</td><td class="td-metric"><b>6095</b> tok/s<br>158.5 ms &middot; 1105 ms</td></tr></tbody>
+    </table>
+  </div>
+  <p style="color:var(--muted);font-size:12px">Request rate 128/s, prefix caching off, max model length 1024, max 1024 requests, 2048 tokens per step unless stated. Mean of two boots (two repeats each); the boots agree within about 1%. No failed requests. Each cell: output tokens/s, then median time per output token &middot; median time to first token.</p>
+  <h4 style="margin:18px 0 6px">Long outputs &middot; 128 in / 1024 out</h4>
+  <div class="lb-table-wrap">
+    <table class="lb-table">
+      <thead><tr><th>Configuration</th><th>Hardware</th><th>Serving system</th><th class="th-metric">concurrency 64</th><th class="th-metric">concurrency 128</th><th class="th-metric">concurrency 256</th></tr></thead>
+      <tbody><tr><td class="wl-name-cell">Colocated, TP=4</td><td>TPU v6e-4 (4 chips)</td><td>vLLM TPU (JAX)</td><td class="td-metric"><b>3618</b> tok/s<br>17.5 ms &middot; 119 ms</td><td class="td-metric"><b>5650</b> tok/s<br>22.4 ms &middot; 127 ms</td><td class="td-metric"><b>7841</b> tok/s<br>32.3 ms &middot; 172 ms</td></tr><tr><td class="wl-name-cell">AFD SPMD + int8 experts</td><td>TPU v6e-4 (4 chips)</td><td>vLLM TPU (JAX)</td><td class="td-metric"><b>3489</b> tok/s<br>18.2 ms &middot; 245 ms</td><td class="td-metric"><b>5219</b> tok/s<br>24.2 ms &middot; 246 ms</td><td class="td-metric"><b>6884</b> tok/s<br>36.8 ms &middot; 331 ms</td></tr><tr><td class="wl-name-cell">AFD MPMD</td><td>TPU v6e-4 (4 chips)</td><td>vLLM TPU (JAX)</td><td class="td-metric"><b>1937</b> tok/s<br>32.9 ms &middot; 285 ms</td><td class="td-metric"><b>3533</b> tok/s<br>35.6 ms &middot; 323 ms</td><td class="td-metric"><b>5348</b> tok/s<br>47.4 ms &middot; 358 ms</td></tr></tbody>
+    </table>
+  </div>
+  <p style="color:var(--muted);font-size:12px">Request rate 128/s, prefix caching off, max model length 2048, max 256 requests. One boot (mean of two repeats), no failed requests. The int8 build has lower-precision expert weights than the colocated bf16 build (GSM8K accuracy unchanged within noise). Each cell: output tokens/s, then median time per output token &middot; median time to first token.</p>
+  <h4 style="margin:18px 0 6px">Eight chips &middot; 512 in / 128 out</h4>
+  <div class="lb-table-wrap">
+    <table class="lb-table">
+      <thead><tr><th>Configuration</th><th>Hardware</th><th>Serving system</th><th class="th-metric">concurrency 32</th><th class="th-metric">concurrency 64</th><th class="th-metric">concurrency 128</th><th class="th-metric">concurrency 256</th><th class="th-metric">concurrency 512</th><th class="th-metric">concurrency 768</th></tr></thead>
+      <tbody><tr><td class="wl-name-cell">Colocated, TP=8</td><td>TPU v6e-8 (8 chips)</td><td>vLLM TPU (JAX)</td><td class="td-metric"><b>2511</b> tok/s<br>11.4 ms &middot; 146 ms</td><td class="td-metric"><b>3495</b> tok/s<br>16.8 ms &middot; 152 ms</td><td class="td-metric"><b>4698</b> tok/s<br>25.4 ms &middot; 203 ms</td><td class="td-metric"><b>5593</b> tok/s<br>42.8 ms &middot; 237 ms</td><td class="td-metric"><b>6094</b> tok/s<br>64.8 ms &middot; 2156 ms</td><td class="td-metric"><b>6164</b> tok/s<br>64.8 ms &middot; 7297 ms</td></tr><tr><td class="wl-name-cell">Colocated, fused EP v2 on 8 chips</td><td>TPU v6e-8 (8 chips)</td><td>vLLM TPU (JAX)</td><td class="td-metric"><b>2761</b> tok/s<br>10.7 ms &middot; 84 ms</td><td class="td-metric"><b>4337</b> tok/s<br>13.7 ms &middot; 88 ms</td><td class="td-metric"><b>6276</b> tok/s<br>19.0 ms &middot; 98 ms</td><td class="td-metric"><b>7940</b> tok/s<br>29.9 ms &middot; 125 ms</td><td class="td-metric"><b>8914</b> tok/s<br>43.9 ms &middot; 1443 ms</td><td class="td-metric"><b>9047</b> tok/s<br>43.9 ms &middot; 4946 ms</td></tr></tbody>
+    </table>
+  </div>
+  <p style="color:var(--muted);font-size:12px">Same load as the first table, on one 8-chip VM; max 1024 requests. Mean of two boots (the memory setting differed, 0.90 and 0.80; results agree within 1%). Concurrency 1024 is left out: the first boot's client ran out of open files. Each cell: output tokens/s, then median time per output token &middot; median time to first token.</p>
+  <h4 style="margin:18px 0 6px">Eight chips, short requests, large batches &middot; 128 in / 128 out</h4>
+  <div class="lb-table-wrap">
+    <table class="lb-table">
+      <thead><tr><th>Configuration</th><th>Hardware</th><th>Serving system</th><th class="th-metric">concurrency 512</th><th class="th-metric">concurrency 1024</th><th class="th-metric">concurrency 1536</th></tr></thead>
+      <tbody><tr><td class="wl-name-cell">Colocated, TP=8</td><td>TPU v6e-8 (8 chips)</td><td>vLLM TPU (JAX)</td><td class="td-metric"><b>8667</b> tok/s<br>54.8 ms &middot; 208 ms</td><td class="td-metric"><b>9681</b> tok/s<br>98.7 ms &middot; 339 ms</td><td class="td-metric"><b>9787</b> tok/s<br>147.2 ms &middot; 506 ms</td></tr><tr><td class="wl-name-cell">Colocated, fused EP v2 on 8 chips</td><td>TPU v6e-8 (8 chips)</td><td>vLLM TPU (JAX)</td><td class="td-metric"><b>11734</b> tok/s<br>38.8 ms &middot; 135 ms</td><td class="td-metric"><b>13048</b> tok/s<br>69.4 ms &middot; 248 ms</td><td class="td-metric"><b>13238</b> tok/s<br>101.3 ms &middot; 370 ms</td></tr></tbody>
+    </table>
+  </div>
+  <p style="color:var(--muted);font-size:12px">Request rate 128/s, prefix caching off, max model length 1024, max 2048 requests, 8192 tokens per step. Concurrency 512: two boots; 1024 and 1536: one boot (the other boot's client ran out of open files). At the highest points the 128/s arrival rate limits the load, so the fused numbers may understate the system. No failed requests in the values shown. Each cell: output tokens/s, then median time per output token &middot; median time to first token.</p>
 </div>
 </template>
 <!-- afd-serving:end -->
