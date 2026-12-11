@@ -1,0 +1,69 @@
+version: 1
+description: >
+  One Qwen3-30B-A3B MoE layer (128 experts, top-8, hidden 2048, expert width 768, random bf16 weights) on the two expert chips of a TPU v6e VM
+  (expert parallelism over 2 chips): the production expert path of our AFD MPMD build: sort, gather, two grouped matmuls (GMM kernel), activation, weighted combine, f32 psum. Attention is not run. Routes are fixed and identical for both implementations.
+  Profiled window: 8 calls on 1024 tokens. Median host-observed time per call from the same run: 1.074 ms
+  (the other implementation: 0.748 ms). Output matches the production path within rtol and atol 0.02.
+  Useful for the question: when does a fused expert kernel beat the grouped-matmul path, as a function of tokens per call.
+hf_url: https://huggingface.co/Qwen/Qwen3-30B-A3B
+trace_url: https://drive.google.com/drive/folders/1AdK2gNfhYss9KW0f9xDx9Jvr4Gnhy66Y?usp=sharing  # subfolder: Qwen3-30B-A3B-vllm-ffn-ep2-gmm-tpu-v6e4-layer-tokens1024/
+contributor: Team3
+contact: km936@cornell.edu
+workload:
+  model:
+    phase: inference
+    moe: true
+    granularity: layer
+    model_family: qwen-3-30b-a3b
+    precision: bf16
+    epochs: 1
+    iteration: 8   # profiled calls
+    model_arch:   # from the Qwen3-30B-A3B config.json; the profiled layer is one MoE feed-forward block
+      num_params: 603979776   # expert weights of the one profiled layer
+      num_params_embedding: 0
+      num_layers: 1
+      num_heads: 32
+      head_dim: 128
+  data:
+    batch_size: 1024   # tokens per call
+    seq_len: 1
+    input_len: 1024
+    output_len: 1
+    dataset: random
+  hardware:
+    network_topo:
+      topology: torus
+      bandwidth_gbps:
+        - N/A
+        - 800  # GBps, bidirectional per chip (Cloud TPU v6e docs); field is nominally Gbps, unit convention to be confirmed with maintainers
+    xpu_spec:
+      type: TPU
+      model: tpu_v6e
+      total_count: 2   # chips 2 and 3 of a 4-chip VM run the layer
+      count_per_node: 4
+    driver_version: ubuntu-accel-2204-amd64-tpu-v5e-v5p-v6e
+Model-executor:
+  framework:
+    name: jax
+    compiler_tool_selection: xla
+  model_plan_parallelization:
+    dp_replicate: 1
+    dp_shard: 1
+    tp: 1
+    ep: 2
+    pp: 1
+    cp: 1
+  communication_library:
+    name: xla
+    version:
+    env:
+      PJRT_DEVICE: "TPU"
+  protocol_selection:
+    - xla_collectives
+    - ici
+metric_source:
+  traces:
+    - json_tpu
+  metrics_specific_trace:
+    - communication_trace
+    - kernel_trace
