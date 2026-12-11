@@ -1,0 +1,339 @@
+{
+ "tables": [
+  {
+   "title": "Short requests, large batches &middot; 128 in / 128 out",
+   "note": "Request rate 128/s, prefix caching off, max model length 1024, max 1024 requests, 2048 tokens per step unless stated. Mean of two boots (two repeats each); the boots agree within about 1%. No failed requests.",
+   "rows": [
+    {
+     "config": "Colocated, TP=4",
+     "hardware": "TPU v6e-4 (4 chips)",
+     "cells": {
+      "512": {
+       "output_tokens_per_s": 7799,
+       "tpot_ms_p50": 61.1,
+       "ttft_ms_p50": 241,
+       "boots": 2,
+       "repeats": 4
+      },
+      "1024": {
+       "output_tokens_per_s": 9430,
+       "tpot_ms_p50": 96.7,
+       "ttft_ms_p50": 503,
+       "boots": 2,
+       "repeats": 4
+      }
+     }
+    },
+    {
+     "config": "AFD MPMD",
+     "hardware": "TPU v6e-4 (4 chips)",
+     "cells": {
+      "512": {
+       "output_tokens_per_s": 5640,
+       "tpot_ms_p50": 85.0,
+       "ttft_ms_p50": 413,
+       "boots": 2,
+       "repeats": 4
+      },
+      "1024": {
+       "output_tokens_per_s": 6333,
+       "tpot_ms_p50": 141.8,
+       "ttft_ms_p50": 1104,
+       "boots": 2,
+       "repeats": 4
+      }
+     }
+    },
+    {
+     "config": "Colocated, TP=4, 8192 tokens per step",
+     "hardware": "TPU v6e-4 (4 chips)",
+     "cells": {
+      "512": {
+       "output_tokens_per_s": 7619,
+       "tpot_ms_p50": 62.6,
+       "ttft_ms_p50": 253,
+       "boots": 2,
+       "repeats": 4
+      },
+      "1024": {
+       "output_tokens_per_s": 8665,
+       "tpot_ms_p50": 109.7,
+       "ttft_ms_p50": 438,
+       "boots": 2,
+       "repeats": 4
+      }
+     }
+    },
+    {
+     "config": "AFD MPMD, 8192 tokens per step",
+     "hardware": "TPU v6e-4 (4 chips)",
+     "cells": {
+      "512": {
+       "output_tokens_per_s": 5249,
+       "tpot_ms_p50": 89.1,
+       "ttft_ms_p50": 874,
+       "boots": 2,
+       "repeats": 4
+      },
+      "1024": {
+       "output_tokens_per_s": 6095,
+       "tpot_ms_p50": 158.5,
+       "ttft_ms_p50": 1105,
+       "boots": 2,
+       "repeats": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "title": "Long outputs &middot; 128 in / 1024 out",
+   "note": "Request rate 128/s, prefix caching off, max model length 2048, max 256 requests. One boot (mean of two repeats), no failed requests. The int8 build has lower-precision expert weights than the colocated bf16 build (GSM8K accuracy unchanged within noise).",
+   "rows": [
+    {
+     "config": "Colocated, TP=4",
+     "hardware": "TPU v6e-4 (4 chips)",
+     "cells": {
+      "64": {
+       "output_tokens_per_s": 3618,
+       "tpot_ms_p50": 17.5,
+       "ttft_ms_p50": 119,
+       "boots": 1,
+       "repeats": 2
+      },
+      "128": {
+       "output_tokens_per_s": 5650,
+       "tpot_ms_p50": 22.4,
+       "ttft_ms_p50": 127,
+       "boots": 1,
+       "repeats": 2
+      },
+      "256": {
+       "output_tokens_per_s": 7841,
+       "tpot_ms_p50": 32.3,
+       "ttft_ms_p50": 172,
+       "boots": 1,
+       "repeats": 2
+      }
+     }
+    },
+    {
+     "config": "AFD SPMD + int8 experts",
+     "hardware": "TPU v6e-4 (4 chips)",
+     "cells": {
+      "64": {
+       "output_tokens_per_s": 3489,
+       "tpot_ms_p50": 18.2,
+       "ttft_ms_p50": 245,
+       "boots": 1,
+       "repeats": 2
+      },
+      "128": {
+       "output_tokens_per_s": 5219,
+       "tpot_ms_p50": 24.2,
+       "ttft_ms_p50": 246,
+       "boots": 1,
+       "repeats": 2
+      },
+      "256": {
+       "output_tokens_per_s": 6884,
+       "tpot_ms_p50": 36.8,
+       "ttft_ms_p50": 331,
+       "boots": 1,
+       "repeats": 2
+      }
+     }
+    },
+    {
+     "config": "AFD MPMD",
+     "hardware": "TPU v6e-4 (4 chips)",
+     "cells": {
+      "64": {
+       "output_tokens_per_s": 1937,
+       "tpot_ms_p50": 32.9,
+       "ttft_ms_p50": 285,
+       "boots": 1,
+       "repeats": 2
+      },
+      "128": {
+       "output_tokens_per_s": 3533,
+       "tpot_ms_p50": 35.6,
+       "ttft_ms_p50": 323,
+       "boots": 1,
+       "repeats": 2
+      },
+      "256": {
+       "output_tokens_per_s": 5348,
+       "tpot_ms_p50": 47.4,
+       "ttft_ms_p50": 358,
+       "boots": 1,
+       "repeats": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "title": "Eight chips &middot; 512 in / 128 out",
+   "note": "Same load as the first table, on one 8-chip VM; max 1024 requests. Mean of two boots (the memory setting differed, 0.90 and 0.80; results agree within 1%). Concurrency 1024 is left out: the first boot's client ran out of open files.",
+   "rows": [
+    {
+     "config": "Colocated, TP=8",
+     "hardware": "TPU v6e-8 (8 chips)",
+     "cells": {
+      "32": {
+       "output_tokens_per_s": 2511,
+       "tpot_ms_p50": 11.4,
+       "ttft_ms_p50": 146,
+       "boots": 2,
+       "repeats": 4
+      },
+      "64": {
+       "output_tokens_per_s": 3495,
+       "tpot_ms_p50": 16.8,
+       "ttft_ms_p50": 152,
+       "boots": 2,
+       "repeats": 4
+      },
+      "128": {
+       "output_tokens_per_s": 4698,
+       "tpot_ms_p50": 25.4,
+       "ttft_ms_p50": 203,
+       "boots": 2,
+       "repeats": 4
+      },
+      "256": {
+       "output_tokens_per_s": 5593,
+       "tpot_ms_p50": 42.8,
+       "ttft_ms_p50": 237,
+       "boots": 2,
+       "repeats": 4
+      },
+      "512": {
+       "output_tokens_per_s": 6094,
+       "tpot_ms_p50": 64.8,
+       "ttft_ms_p50": 2156,
+       "boots": 2,
+       "repeats": 4
+      },
+      "768": {
+       "output_tokens_per_s": 6164,
+       "tpot_ms_p50": 64.8,
+       "ttft_ms_p50": 7297,
+       "boots": 2,
+       "repeats": 4
+      }
+     }
+    },
+    {
+     "config": "Colocated, fused EP v2 on 8 chips",
+     "hardware": "TPU v6e-8 (8 chips)",
+     "cells": {
+      "32": {
+       "output_tokens_per_s": 2761,
+       "tpot_ms_p50": 10.7,
+       "ttft_ms_p50": 84,
+       "boots": 2,
+       "repeats": 4
+      },
+      "64": {
+       "output_tokens_per_s": 4337,
+       "tpot_ms_p50": 13.7,
+       "ttft_ms_p50": 88,
+       "boots": 2,
+       "repeats": 4
+      },
+      "128": {
+       "output_tokens_per_s": 6276,
+       "tpot_ms_p50": 19.0,
+       "ttft_ms_p50": 98,
+       "boots": 2,
+       "repeats": 4
+      },
+      "256": {
+       "output_tokens_per_s": 7940,
+       "tpot_ms_p50": 29.9,
+       "ttft_ms_p50": 125,
+       "boots": 2,
+       "repeats": 4
+      },
+      "512": {
+       "output_tokens_per_s": 8914,
+       "tpot_ms_p50": 43.9,
+       "ttft_ms_p50": 1443,
+       "boots": 2,
+       "repeats": 4
+      },
+      "768": {
+       "output_tokens_per_s": 9047,
+       "tpot_ms_p50": 43.9,
+       "ttft_ms_p50": 4946,
+       "boots": 2,
+       "repeats": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "title": "Eight chips, short requests, large batches &middot; 128 in / 128 out",
+   "note": "Request rate 128/s, prefix caching off, max model length 1024, max 2048 requests, 8192 tokens per step. Concurrency 512: two boots; 1024 and 1536: one boot (the other boot's client ran out of open files). At the highest points the 128/s arrival rate limits the load, so the fused numbers may understate the system. No failed requests in the values shown.",
+   "rows": [
+    {
+     "config": "Colocated, TP=8",
+     "hardware": "TPU v6e-8 (8 chips)",
+     "cells": {
+      "512": {
+       "output_tokens_per_s": 8667,
+       "tpot_ms_p50": 54.8,
+       "ttft_ms_p50": 208,
+       "boots": 2,
+       "repeats": 4
+      },
+      "1024": {
+       "output_tokens_per_s": 9681,
+       "tpot_ms_p50": 98.7,
+       "ttft_ms_p50": 339,
+       "boots": 1,
+       "repeats": 2
+      },
+      "1536": {
+       "output_tokens_per_s": 9787,
+       "tpot_ms_p50": 147.2,
+       "ttft_ms_p50": 506,
+       "boots": 1,
+       "repeats": 2
+      }
+     }
+    },
+    {
+     "config": "Colocated, fused EP v2 on 8 chips",
+     "hardware": "TPU v6e-8 (8 chips)",
+     "cells": {
+      "512": {
+       "output_tokens_per_s": 11734,
+       "tpot_ms_p50": 38.8,
+       "ttft_ms_p50": 135,
+       "boots": 2,
+       "repeats": 4
+      },
+      "1024": {
+       "output_tokens_per_s": 13048,
+       "tpot_ms_p50": 69.4,
+       "ttft_ms_p50": 248,
+       "boots": 1,
+       "repeats": 2
+      },
+      "1536": {
+       "output_tokens_per_s": 13238,
+       "tpot_ms_p50": 101.3,
+       "ttft_ms_p50": 370,
+       "boots": 1,
+       "repeats": 2
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

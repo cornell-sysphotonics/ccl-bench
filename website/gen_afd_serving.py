@@ -4,7 +4,7 @@ Run from the repository root:  python website/gen_afd_serving.py
 Serving numbers are measured with a load generator (not derived from profiler traces), so they live apart from data.js."""
 import html, io, json, re
 
-PAGE, DATA = "leaderboard.html", "website/afd_serving.json"
+PAGE, DATA, EXTRA = "leaderboard.html", "website/afd_serving.json", "website/afd_serving_extra.json"
 PLATFORM, SYSTEM = "TPU v6e-4 (4 chips)", "vLLM TPU (JAX)"
 BEGIN, END = "<!-- afd-serving:begin -->", "<!-- afd-serving:end -->"
 
@@ -25,6 +25,36 @@ head = "".join(f'<th class="th-metric">concurrency {c}</th>' for c in conc)
 body = "".join(
     f'<tr><td class="wl-name-cell">{html.escape(k)}</td><td>{PLATFORM}</td><td>{SYSTEM}</td>'
     + "".join(cell(by[k, c]) for c in conc) + "</tr>" for k in configs)
+
+
+def extra_tables():
+    """More serving tables (other loads, long outputs, eight chips) from website/afd_serving_extra.json. Same cell format."""
+    try:
+        tables = json.load(open(EXTRA, encoding="utf-8"))["tables"]
+    except FileNotFoundError:
+        return ""
+    out = []
+    for t in tables:
+        cols = sorted({int(c) for r in t["rows"] for c in r["cells"]})
+        th = "".join(f'<th class="th-metric">concurrency {c}</th>' for c in cols)
+        trs = "".join(
+            f'<tr><td class="wl-name-cell">{html.escape(r["config"])}</td><td>{r["hardware"]}</td><td>{SYSTEM}</td>'
+            + "".join((f'<td class="td-metric"><b>{r["cells"][str(c)]["output_tokens_per_s"]}</b> tok/s<br>'
+                       f'{r["cells"][str(c)]["tpot_ms_p50"]} ms &middot; {r["cells"][str(c)]["ttft_ms_p50"]} ms</td>')
+                      if str(c) in r["cells"] else "<td>-</td>" for c in cols) + "</tr>" for r in t["rows"])
+        out.append(f"""  <h4 style="margin:18px 0 6px">{t["title"]}</h4>
+  <div class="lb-table-wrap">
+    <table class="lb-table">
+      <thead><tr><th>Configuration</th><th>Hardware</th><th>Serving system</th>{th}</tr></thead>
+      <tbody>{trs}</tbody>
+    </table>
+  </div>
+  <p style="color:var(--muted);font-size:12px">{t["note"]} Each cell: output tokens/s, then median time per output token &middot; median time to first token.</p>
+""")
+    return "".join(out)
+
+
+EXTRA_HTML = extra_tables()
 section = f"""{BEGIN}
 <template id="afd-serving">
 <div class="wl-section" id="wl-section-afd">
@@ -50,7 +80,7 @@ section = f"""{BEGIN}
   colocated TP agrees within 0.1% between the two sets. AFD builds run a JAX-native
   model; the colocated builds run the stock vLLM TPU model. &dagger; SPMD bf16 holds only about 41 requests (KV memory):
   the others wait, so its time per token is for a small batch.</p>
-</div>
+{EXTRA_HTML}</div>
 </template>
 {END}"""
 
