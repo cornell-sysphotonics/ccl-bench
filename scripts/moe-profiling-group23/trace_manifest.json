@@ -1,0 +1,98 @@
+{
+  "C1": {
+    "run": "C1-sharegpt-optimized-profile",
+    "devices": 4,
+    "tp": 4,
+    "ep": 1,
+    "dp": 1,
+    "budget": 8192,
+    "seqs": 512,
+    "prompts": 512,
+    "files": [
+      "server.1.nsys-rep"
+    ],
+    "url": "https://drive.google.com/drive/folders/1OQ18dltl3QeSGK7sAiSb94KHxiw_sFZf",
+    "artifacts": [
+      {
+        "filename": "server.1.nsys-rep",
+        "size_bytes": 309230443,
+        "sha256": "fda38b603439973320241690cc2586500d9f8cf24b9df96ed52705cbbc48a2d9"
+      }
+    ]
+  },
+  "C3": {
+    "run": "C3-sharegpt-optimized-profile",
+    "devices": 4,
+    "tp": 4,
+    "ep": 4,
+    "dp": 1,
+    "budget": 16384,
+    "seqs": 512,
+    "prompts": 512,
+    "files": [
+      "server.1.nsys-rep"
+    ],
+    "url": "https://drive.google.com/drive/folders/1UKH1tXUkruqS1jQF3d6CTDOgOvJsywx5",
+    "artifacts": [
+      {
+        "filename": "server.1.nsys-rep",
+        "size_bytes": 311037649,
+        "sha256": "29e2517285b3b3a0c18c6e43440f94ec4ebae4e1ab2a2c6ae577446fe548ab80"
+      }
+    ]
+  },
+  "C4": {
+    "run": "C4-full-profile-c64-63130071",
+    "devices": 8,
+    "tp": 4,
+    "ep": 8,
+    "dp": 2,
+    "budget": 8192,
+    "seqs": 256,
+    "prompts": 64,
+    "files": [
+      "server.nsys-rep",
+      "server_node1.nsys-rep"
+    ],
+    "url": "https://drive.google.com/drive/folders/1F2UeKDCJIGPoeVt8hifhNoUiTJSbyw0Z",
+    "artifacts": [
+      {
+        "filename": "server.nsys-rep",
+        "size_bytes": 181397543,
+        "sha256": "1d7fd4f9f200f0c2ba8ee42120132d87a0245e8ad7a57a9a4db1fe4dff780603"
+      },
+      {
+        "filename": "server_node1.nsys-rep",
+        "size_bytes": 179501840,
+        "sha256": "9a6f2ae995c3428268d2e0d88191c23f76187e5aa6da676e287c6b5c1c033e4d"
+      }
+    ]
+  },
+  "C5": {
+    "run": "C5-full-profile-c64-63130071",
+    "devices": 8,
+    "tp": 4,
+    "ep": 4,
+    "dp": 2,
+    "budget": 8192,
+    "seqs": 256,
+    "prompts": 64,
+    "files": [
+      "server.nsys-rep",
+      "server_node1.nsys-rep"
+    ],
+    "url": "https://drive.google.com/drive/folders/1Op7cZ8BAKUZNTWKkN4LBl_mB3STAcsu7",
+    "artifacts": [
+      {
+        "filename": "server.nsys-rep",
+        "size_bytes": 105165075,
+        "sha256": "8b284dbd249132bee64706dbadbfb735914e4a2a541c8b50387d16f44be51928"
+      },
+      {
+        "filename": "server_node1.nsys-rep",
+        "size_bytes": 116666511,
+        "sha256": "e26960955376d7fb6689767871f221ab186791971e81a89a3d44b831f87c4827"
+      }
+    ]
+  }
+}
