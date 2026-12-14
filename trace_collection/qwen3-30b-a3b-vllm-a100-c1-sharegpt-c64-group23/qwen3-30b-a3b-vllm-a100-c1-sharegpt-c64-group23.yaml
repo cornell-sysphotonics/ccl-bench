@@ -1,0 +1,74 @@
+version: 1
+description: 'Team 23: C1, ShareGPT serving on 4 Perlmutter A100 GPUs. Client concurrency
+  64, 512 profiled requests. Token budget 8192, maximum sequences 512. Dynamic batching
+  with co-located prefill and decode. Separate from the baseline serving sweeps.'
+hf_url: https://huggingface.co/Qwen/Qwen3-30B-A3B
+trace_url: https://drive.google.com/drive/folders/1OQ18dltl3QeSGK7sAiSb94KHxiw_sFZf
+contributor: Team 23 (Isha Patil, Tanisha Rajgor, Tab Hajamaideen, Anishka Raina)
+contact: tr433@cornell.edu
+workload:
+  model:
+    phase: serving
+    moe: true
+    granularity: kernel
+    model_family: qwen3-30b-a3b
+    precision: bf16
+    epochs: 1
+    iteration: 1
+    model_arch:
+      num_params: 30500000000
+      num_params_embedding: 311164928
+      num_layers: 48
+      num_heads: 32
+      head_dim: 128
+  data:
+    batch_size: null
+    seq_len: 4096
+    input_len: null
+    output_len: null
+    dataset: sharegpt
+  hardware:
+    network_topo:
+      topology: slingshot
+      bandwidth_gbps:
+      - 200
+      - 2400
+    xpu_spec:
+      type: GPU
+      model: nvidia_a100
+      total_count: 4
+      count_per_node: 4
+    driver_version: null
+Model-executor:
+  framework:
+    name: vllm
+    compiler_tool_selection: plain_pytorch
+  model_plan_parallelization:
+    dp_replicate: 1
+    dp_shard: 1
+    tp: 4
+    pp: 1
+    cp: 1
+    ep: 1
+  communication_library:
+    name: NCCL
+    version: 2.30.7
+    env: {}
+  protocol_selection:
+  - p2p
+metric_source:
+  traces:
+  - nsys
+  metrics_specific_trace: []
+serving_profile:
+  client_concurrency: 64
+  profiled_requests: 512
+  max_num_batched_tokens: 8192
+  max_num_seqs: 512
+  prefix_caching: false
+  vllm: 0.33.0
+  torch: 2.14.0+cu130
+  cuda: '13.0'
+  nccl: 2.30.7
+  reports:
+  - server.1.nsys-rep

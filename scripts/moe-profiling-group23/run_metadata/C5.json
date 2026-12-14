@@ -1,0 +1,28 @@
+{
+  "args": {
+    "config": "C5",
+    "platform": "gpu",
+    "devices": 8,
+    "model": "Qwen/Qwen3-30B-A3B",
+    "workload": "sharegpt",
+    "concurrency": [
+      64
+    ],
+    "num_prompts": 500,
+    "reps": 1,
+    "name": "C5-full-profile-c64-63130071",
+    "port": 8000,
+    "startup_timeout": 1200,
+    "skip_existing": false,
+    "no_warmup": false,
+    "extra_server_args": "--max-num-batched-tokens 8192 --max-num-seqs 256",
+    "c4_layout": null,
+    "profile": "nsys",
+    "profile_prompts": 64,
+    "dry_run": false
+  },
+  "vllm": "0.33.0",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "nccl": "2.30.7"
+}
