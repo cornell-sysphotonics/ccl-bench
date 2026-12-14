@@ -1,0 +1,52 @@
+[
+  {
+    "run": "C1-sharegpt-qwen3-30b-a3b-4gpu",
+    "status": "exported",
+    "accepted": 9
+  },
+  {
+    "run": "C2-sharegpt-qwen3-30b-a3b-4gpu",
+    "status": "exported",
+    "accepted": 9
+  },
+  {
+    "run": "C3-sharegpt-qwen3-30b-a3b-4gpu",
+    "status": "exported",
+    "accepted": 9
+  },
+  {
+    "run": "C4-sharegpt-qwen3-30b-a3b-8gpu",
+    "status": "exported",
+    "accepted": 6
+  },
+  {
+    "run": "C5-sharegpt-qwen3-30b-a3b-8gpu",
+    "status": "exported",
+    "accepted": 6
+  },
+  {
+    "run": "C1-tracelab-qwen3-30b-a3b-4gpu",
+    "status": "exported",
+    "accepted": 9
+  },
+  {
+    "run": "C2-tracelab-qwen3-30b-a3b-4gpu",
+    "status": "exported",
+    "accepted": 9
+  },
+  {
+    "run": "C3-tracelab-qwen3-30b-a3b-4gpu",
+    "status": "exported",
+    "accepted": 9
+  },
+  {
+    "run": "C4-tracelab-qwen3-30b-a3b-8gpu",
+    "status": "exported",
+    "accepted": 5
+  },
+  {
+    "run": "C5-tracelab-qwen3-30b-a3b-8gpu",
+    "status": "exported",
+    "accepted": 5
+  }
+]

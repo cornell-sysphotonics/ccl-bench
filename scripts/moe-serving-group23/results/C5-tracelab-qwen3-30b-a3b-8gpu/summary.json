@@ -1,0 +1,194 @@
+{
+  "rows": [
+    {
+      "run": "gpu/C5-tracelab-qwen3-30b-a3b-8gpu",
+      "config": "C5",
+      "platform": "gpu",
+      "devices": 8,
+      "concurrency": 16,
+      "repeat": 0,
+      "model": "Qwen/Qwen3-30B-A3B",
+      "metrics": {
+        "client_system_tps": 380.28241244157095,
+        "client_request_throughput": 1.162715592182481,
+        "client_user_tps": 33.63894053684888,
+        "client_ttft_ms": 1743.4134394875728,
+        "client_tpot_ms": 36.15717910542296,
+        "client_e2e_ms": 13071.468016549945
+      },
+      "validation": {
+        "demo": false,
+        "completed": 500,
+        "failed": 0,
+        "decode_requests": 500,
+        "request_arrays_validated": true
+      },
+      "comparison": {
+        "model": "Qwen/Qwen3-30B-A3B",
+        "dataset": "tracelab",
+        "phase": "tracelab",
+        "precision": "bf16",
+        "devices": 8,
+        "num_prompts": 500,
+        "request_rate": "inf",
+        "burstiness": 1.0
+      },
+      "sha256": "d84b64c55e4309dc545e4a6f086b0ae2dc9d58a180bb4cd862d8e44027d56eb4",
+      "source_commit": "af448325c1d18df2099348ed7d91da89e577c0f2",
+      "source_file": "results/gpu/C5-tracelab-qwen3-30b-a3b-8gpu/c16_r0.json",
+      "source_repository": "https://github.com/tanisharajgor/cs5470-ep"
+    },
+    {
+      "run": "gpu/C5-tracelab-qwen3-30b-a3b-8gpu",
+      "config": "C5",
+      "platform": "gpu",
+      "devices": 8,
+      "concurrency": 32,
+      "repeat": 0,
+      "model": "Qwen/Qwen3-30B-A3B",
+      "metrics": {
+        "client_system_tps": 405.0155184550467,
+        "client_request_throughput": 1.2383372014500118,
+        "client_user_tps": 16.599594667718538,
+        "client_ttft_ms": 2820.5180051829666,
+        "client_tpot_ms": 71.1682935533883,
+        "client_e2e_ms": 23967.99421569472
+      },
+      "validation": {
+        "demo": false,
+        "completed": 500,
+        "failed": 0,
+        "decode_requests": 500,
+        "request_arrays_validated": true
+      },
+      "comparison": {
+        "model": "Qwen/Qwen3-30B-A3B",
+        "dataset": "tracelab",
+        "phase": "tracelab",
+        "precision": "bf16",
+        "devices": 8,
+        "num_prompts": 500,
+        "request_rate": "inf",
+        "burstiness": 1.0
+      },
+      "sha256": "64f3e20e897783dc7edd92f71646d0e0dfba47f512ed465176590bca08285378",
+      "source_commit": "af448325c1d18df2099348ed7d91da89e577c0f2",
+      "source_file": "results/gpu/C5-tracelab-qwen3-30b-a3b-8gpu/c32_r0.json",
+      "source_repository": "https://github.com/tanisharajgor/cs5470-ep"
+    },
+    {
+      "run": "gpu/C5-tracelab-qwen3-30b-a3b-8gpu",
+      "config": "C5",
+      "platform": "gpu",
+      "devices": 8,
+      "concurrency": 4,
+      "repeat": 0,
+      "model": "Qwen/Qwen3-30B-A3B",
+      "metrics": {
+        "client_system_tps": 266.0412239619526,
+        "client_request_throughput": 0.8134225226926614,
+        "client_user_tps": 100.89128841516198,
+        "client_ttft_ms": 1208.9709750520997,
+        "client_tpot_ms": 11.067844292755698,
+        "client_e2e_ms": 4813.00661788974
+      },
+      "validation": {
+        "demo": false,
+        "completed": 500,
+        "failed": 0,
+        "decode_requests": 500,
+        "request_arrays_validated": true
+      },
+      "comparison": {
+        "model": "Qwen/Qwen3-30B-A3B",
+        "dataset": "tracelab",
+        "phase": "tracelab",
+        "precision": "bf16",
+        "devices": 8,
+        "num_prompts": 500,
+        "request_rate": "inf",
+        "burstiness": 1.0
+      },
+      "sha256": "9718c051394a0a9c84e266b591865a7fa90ea0dcb9b2f4e8967be73710340fcb",
+      "source_commit": "af448325c1d18df2099348ed7d91da89e577c0f2",
+      "source_file": "results/gpu/C5-tracelab-qwen3-30b-a3b-8gpu/c4_r0.json",
+      "source_repository": "https://github.com/tanisharajgor/cs5470-ep"
+    },
+    {
+      "run": "gpu/C5-tracelab-qwen3-30b-a3b-8gpu",
+      "config": "C5",
+      "platform": "gpu",
+      "devices": 8,
+      "concurrency": 64,
+      "repeat": 0,
+      "model": "Qwen/Qwen3-30B-A3B",
+      "metrics": {
+        "client_system_tps": 378.3551935214113,
+        "client_request_throughput": 1.1568231096097745,
+        "client_user_tps": 8.314297360314796,
+        "client_ttft_ms": 11403.23007824365,
+        "client_tpot_ms": 133.36818038481104,
+        "client_e2e_ms": 50246.66192025831
+      },
+      "validation": {
+        "demo": false,
+        "completed": 500,
+        "failed": 0,
+        "decode_requests": 500,
+        "request_arrays_validated": true
+      },
+      "comparison": {
+        "model": "Qwen/Qwen3-30B-A3B",
+        "dataset": "tracelab",
+        "phase": "tracelab",
+        "precision": "bf16",
+        "devices": 8,
+        "num_prompts": 500,
+        "request_rate": "inf",
+        "burstiness": 1.0
+      },
+      "sha256": "5ce4690d81318d3504c086b1a57687cf6d741b52925fb442aa4f99dd8f59810d",
+      "source_commit": "af448325c1d18df2099348ed7d91da89e577c0f2",
+      "source_file": "results/gpu/C5-tracelab-qwen3-30b-a3b-8gpu/c64_r0.json",
+      "source_repository": "https://github.com/tanisharajgor/cs5470-ep"
+    },
+    {
+      "run": "gpu/C5-tracelab-qwen3-30b-a3b-8gpu",
+      "config": "C5",
+      "platform": "gpu",
+      "devices": 8,
+      "concurrency": 8,
+      "repeat": 0,
+      "model": "Qwen/Qwen3-30B-A3B",
+      "metrics": {
+        "client_system_tps": 335.67768671356,
+        "client_request_throughput": 1.0263363950589486,
+        "client_user_tps": 62.478649961068726,
+        "client_ttft_ms": 1384.0870418478735,
+        "client_tpot_ms": 19.860202717590877,
+        "client_e2e_ms": 7502.655309644993
+      },
+      "validation": {
+        "demo": false,
+        "completed": 500,
+        "failed": 0,
+        "decode_requests": 500,
+        "request_arrays_validated": true
+      },
+      "comparison": {
+        "model": "Qwen/Qwen3-30B-A3B",
+        "dataset": "tracelab",
+        "phase": "tracelab",
+        "precision": "bf16",
+        "devices": 8,
+        "num_prompts": 500,
+        "request_rate": "inf",
+        "burstiness": 1.0
+      },
+      "sha256": "80011326d120cb80cf9ae162915c46535a4e4670a3cc4b6bd0ddfef09f151ee8",
+      "source_commit": "af448325c1d18df2099348ed7d91da89e577c0f2",
+      "source_file": "results/gpu/C5-tracelab-qwen3-30b-a3b-8gpu/c8_r0.json",
+      "source_repository": "https://github.com/tanisharajgor/cs5470-ep"
+    }
+  ]
+}
