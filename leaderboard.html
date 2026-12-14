@@ -511,6 +511,111 @@ footer {
 </template>
 <!-- afd-serving:end -->
 
+<!-- moe-serving-group23:begin -->
+<template id="moe-serving-group23">
+<div class="wl-section">
+<div class="wl-section-hd">
+<span class="wl-title">Team 23: Expert-Parallel MoE Serving on A100 GPUs</span>
+</div>
+<p>Qwen3-30B-A3B on Perlmutter with vLLM. ShareGPT and TraceLab serving benchmarks, with four- and eight-GPU configurations compared separately.</p>
+<p><a href="https://github.com/tanisharajgor/cs5470-ep">Project repository and full experimental results</a></p>
+<h3>sharegpt — 4 A100 GPUs</h3>
+<img src="assets/group23_sharegpt-4gpu_pareto.png" style="max-width:min(100%,980px);height:auto;" alt="User TPS versus system TPS Pareto frontier">
+<div class="lb-table-wrap"><table class="lb-table"><thead><tr><th>Config</th><th>Concurrency</th><th>Repeat</th><th>User TPS</th><th>System TPS</th><th>Mean TTFT (ms)</th><th>Mean TPOT (ms)</th></tr></thead><tbody>
+<tr><td>C1</td><td>1</td><td>0</td><td>190.93</td><td>185.51</td><td>39.39</td><td>5.24</td></tr>
+<tr><td>C1</td><td>2</td><td>0</td><td>159.22</td><td>310.15</td><td>42.47</td><td>6.29</td></tr>
+<tr><td>C1</td><td>4</td><td>0</td><td>131.48</td><td>511.30</td><td>47.83</td><td>7.62</td></tr>
+<tr><td>C1</td><td>8</td><td>0</td><td>106.21</td><td>814.98</td><td>56.92</td><td>9.43</td></tr>
+<tr><td>C1</td><td>16</td><td>0</td><td>84.81</td><td>1291.65</td><td>47.76</td><td>11.84</td></tr>
+<tr><td>C1</td><td>32</td><td>0</td><td>69.47</td><td>2046.34</td><td>64.16</td><td>14.55</td></tr>
+<tr><td>C1</td><td>64</td><td>0</td><td>55.58</td><td>3095.86</td><td>102.71</td><td>18.50</td></tr>
+<tr><td>C1</td><td>128</td><td>0</td><td>42.66</td><td>4256.41</td><td>225.03</td><td>24.72</td></tr>
+<tr><td>C1</td><td>256</td><td>0</td><td>31.82</td><td>5512.40</td><td>655.86</td><td>35.24</td></tr>
+<tr><td>C2</td><td>1</td><td>0</td><td>116.36</td><td>113.53</td><td>54.29</td><td>8.59</td></tr>
+<tr><td>C2</td><td>2</td><td>0</td><td>106.69</td><td>208.54</td><td>55.07</td><td>9.38</td></tr>
+<tr><td>C2</td><td>4</td><td>0</td><td>93.20</td><td>362.74</td><td>56.55</td><td>10.75</td></tr>
+<tr><td>C2</td><td>8</td><td>0</td><td>79.51</td><td>612.87</td><td>55.16</td><td>12.60</td></tr>
+<tr><td>C2</td><td>16</td><td>0</td><td>67.27</td><td>1018.12</td><td>61.33</td><td>14.91</td></tr>
+<tr><td>C2</td><td>32</td><td>0</td><td>56.18</td><td>1647.79</td><td>75.11</td><td>17.91</td></tr>
+<tr><td>C2</td><td>64</td><td>0</td><td>45.94</td><td>2542.98</td><td>109.06</td><td>22.20</td></tr>
+<tr><td>C2</td><td>128</td><td>0</td><td>34.93</td><td>3326.00</td><td>466.36</td><td>48.30</td></tr>
+<tr><td>C2</td><td>256</td><td>0</td><td>30.58</td><td>5066.18</td><td>520.39</td><td>36.39</td></tr>
+<tr><td>C3</td><td>1</td><td>0</td><td>174.23</td><td>171.02</td><td>30.44</td><td>5.74</td></tr>
+<tr><td>C3</td><td>2</td><td>0</td><td>144.62</td><td>281.19</td><td>51.11</td><td>6.92</td></tr>
+<tr><td>C3</td><td>4</td><td>0</td><td>121.58</td><td>472.39</td><td>52.45</td><td>8.24</td></tr>
+<tr><td>C3</td><td>8</td><td>0</td><td>102.07</td><td>783.50</td><td>59.04</td><td>9.82</td></tr>
+<tr><td>C3</td><td>16</td><td>0</td><td>82.26</td><td>1244.67</td><td>66.15</td><td>12.19</td></tr>
+<tr><td>C3</td><td>32</td><td>0</td><td>68.40</td><td>2001.01</td><td>88.99</td><td>14.76</td></tr>
+<tr><td>C3</td><td>64</td><td>0</td><td>55.17</td><td>3037.24</td><td>146.97</td><td>18.85</td></tr>
+<tr><td>C3</td><td>128</td><td>0</td><td>43.73</td><td>4187.92</td><td>392.88</td><td>24.04</td></tr>
+<tr><td>C3</td><td>256</td><td>0</td><td>32.74</td><td>5492.80</td><td>857.55</td><td>33.95</td></tr>
+</tbody></table></div>
+<h3>sharegpt — 8 A100 GPUs</h3>
+<img src="assets/group23_sharegpt-8gpu_pareto.png" style="max-width:min(100%,980px);height:auto;" alt="User TPS versus system TPS Pareto frontier">
+<div class="lb-table-wrap"><table class="lb-table"><thead><tr><th>Config</th><th>Concurrency</th><th>Repeat</th><th>User TPS</th><th>System TPS</th><th>Mean TTFT (ms)</th><th>Mean TPOT (ms)</th></tr></thead><tbody>
+<tr><td>C4</td><td>8</td><td>0</td><td>74.51</td><td>569.92</td><td>61.53</td><td>13.48</td></tr>
+<tr><td>C4</td><td>16</td><td>0</td><td>62.45</td><td>939.79</td><td>68.06</td><td>16.10</td></tr>
+<tr><td>C4</td><td>32</td><td>0</td><td>53.29</td><td>1553.74</td><td>81.08</td><td>18.91</td></tr>
+<tr><td>C4</td><td>64</td><td>0</td><td>44.27</td><td>2427.69</td><td>120.79</td><td>23.09</td></tr>
+<tr><td>C4</td><td>128</td><td>0</td><td>35.00</td><td>3455.61</td><td>238.32</td><td>29.93</td></tr>
+<tr><td>C4</td><td>256</td><td>0</td><td>27.29</td><td>4709.55</td><td>623.98</td><td>40.99</td></tr>
+<tr><td>C5</td><td>8</td><td>0</td><td>121.37</td><td>937.78</td><td>36.36</td><td>8.25</td></tr>
+<tr><td>C5</td><td>16</td><td>0</td><td>102.09</td><td>1545.58</td><td>42.57</td><td>9.82</td></tr>
+<tr><td>C5</td><td>32</td><td>0</td><td>82.26</td><td>2399.49</td><td>51.65</td><td>12.22</td></tr>
+<tr><td>C5</td><td>64</td><td>0</td><td>68.91</td><td>3793.66</td><td>78.00</td><td>14.70</td></tr>
+<tr><td>C5</td><td>128</td><td>0</td><td>55.53</td><td>5268.66</td><td>154.70</td><td>18.73</td></tr>
+<tr><td>C5</td><td>256</td><td>0</td><td>43.54</td><td>6981.70</td><td>557.12</td><td>25.63</td></tr>
+</tbody></table></div>
+<h3>tracelab — 4 A100 GPUs</h3>
+<img src="assets/group23_tracelab-4gpu_pareto.png" style="max-width:min(100%,980px);height:auto;" alt="User TPS versus system TPS Pareto frontier">
+<div class="lb-table-wrap"><table class="lb-table"><thead><tr><th>Config</th><th>Concurrency</th><th>Repeat</th><th>User TPS</th><th>System TPS</th><th>Mean TTFT (ms)</th><th>Mean TPOT (ms)</th></tr></thead><tbody>
+<tr><td>C1</td><td>1</td><td>0</td><td>156.55</td><td>107.18</td><td>938.07</td><td>6.41</td></tr>
+<tr><td>C1</td><td>2</td><td>0</td><td>110.93</td><td>145.62</td><td>1112.43</td><td>10.23</td></tr>
+<tr><td>C1</td><td>4</td><td>0</td><td>68.91</td><td>179.90</td><td>1353.43</td><td>17.66</td></tr>
+<tr><td>C1</td><td>8</td><td>0</td><td>35.59</td><td>201.26</td><td>1705.40</td><td>34.57</td></tr>
+<tr><td>C1</td><td>16</td><td>0</td><td>17.62</td><td>215.69</td><td>2512.69</td><td>66.75</td></tr>
+<tr><td>C1</td><td>32</td><td>0</td><td>7.80</td><td>197.59</td><td>8754.81</td><td>136.78</td></tr>
+<tr><td>C1</td><td>64</td><td>0</td><td>7.10</td><td>192.81</td><td>56331.72</td><td>150.38</td></tr>
+<tr><td>C1</td><td>128</td><td>0</td><td>7.10</td><td>192.58</td><td>146044.08</td><td>150.42</td></tr>
+<tr><td>C1</td><td>256</td><td>0</td><td>7.16</td><td>193.58</td><td>280103.44</td><td>148.89</td></tr>
+<tr><td>C2</td><td>1</td><td>0</td><td>94.64</td><td>61.03</td><td>1872.93</td><td>10.60</td></tr>
+<tr><td>C2</td><td>2</td><td>0</td><td>71.57</td><td>88.80</td><td>1934.89</td><td>16.04</td></tr>
+<tr><td>C2</td><td>4</td><td>0</td><td>46.82</td><td>115.49</td><td>2099.55</td><td>27.12</td></tr>
+<tr><td>C2</td><td>8</td><td>0</td><td>24.97</td><td>134.09</td><td>2430.39</td><td>50.24</td></tr>
+<tr><td>C2</td><td>16</td><td>0</td><td>12.43</td><td>150.11</td><td>3038.34</td><td>95.98</td></tr>
+<tr><td>C2</td><td>32</td><td>0</td><td>6.31</td><td>167.44</td><td>5519.98</td><td>178.56</td></tr>
+<tr><td>C2</td><td>64</td><td>0</td><td>5.80</td><td>162.79</td><td>60018.35</td><td>197.45</td></tr>
+<tr><td>C2</td><td>128</td><td>0</td><td>5.78</td><td>159.82</td><td>167778.60</td><td>199.26</td></tr>
+<tr><td>C2</td><td>256</td><td>0</td><td>6.04</td><td>158.87</td><td>328991.14</td><td>193.52</td></tr>
+<tr><td>C3</td><td>1</td><td>0</td><td>141.02</td><td>99.50</td><td>944.49</td><td>7.11</td></tr>
+<tr><td>C3</td><td>2</td><td>0</td><td>101.38</td><td>136.08</td><td>1128.60</td><td>11.07</td></tr>
+<tr><td>C3</td><td>4</td><td>0</td><td>64.85</td><td>171.80</td><td>1322.73</td><td>18.69</td></tr>
+<tr><td>C3</td><td>8</td><td>0</td><td>34.26</td><td>195.29</td><td>1657.75</td><td>35.86</td></tr>
+<tr><td>C3</td><td>16</td><td>0</td><td>17.10</td><td>210.91</td><td>2522.40</td><td>68.52</td></tr>
+<tr><td>C3</td><td>32</td><td>0</td><td>7.69</td><td>194.24</td><td>8922.05</td><td>138.56</td></tr>
+<tr><td>C3</td><td>64</td><td>0</td><td>7.00</td><td>189.80</td><td>57115.92</td><td>152.08</td></tr>
+<tr><td>C3</td><td>128</td><td>0</td><td>6.99</td><td>189.39</td><td>147886.65</td><td>152.55</td></tr>
+<tr><td>C3</td><td>256</td><td>0</td><td>7.03</td><td>190.28</td><td>284999.72</td><td>151.41</td></tr>
+</tbody></table></div>
+<h3>tracelab — 8 A100 GPUs</h3>
+<img src="assets/group23_tracelab-8gpu_pareto.png" style="max-width:min(100%,980px);height:auto;" alt="User TPS versus system TPS Pareto frontier">
+<div class="lb-table-wrap"><table class="lb-table"><thead><tr><th>Config</th><th>Concurrency</th><th>Repeat</th><th>User TPS</th><th>System TPS</th><th>Mean TTFT (ms)</th><th>Mean TPOT (ms)</th></tr></thead><tbody>
+<tr><td>C4</td><td>4</td><td>0</td><td>49.23</td><td>137.93</td><td>1503.10</td><td>23.66</td></tr>
+<tr><td>C4</td><td>8</td><td>0</td><td>31.39</td><td>175.75</td><td>1760.88</td><td>38.63</td></tr>
+<tr><td>C4</td><td>16</td><td>0</td><td>16.81</td><td>206.94</td><td>2201.34</td><td>69.25</td></tr>
+<tr><td>C4</td><td>32</td><td>0</td><td>9.16</td><td>241.37</td><td>3358.03</td><td>120.54</td></tr>
+<tr><td>C4</td><td>64</td><td>0</td><td>6.28</td><td>282.68</td><td>15048.72</td><td>173.63</td></tr>
+<tr><td>C5</td><td>4</td><td>0</td><td>100.89</td><td>266.04</td><td>1208.97</td><td>11.07</td></tr>
+<tr><td>C5</td><td>8</td><td>0</td><td>62.48</td><td>335.68</td><td>1384.09</td><td>19.86</td></tr>
+<tr><td>C5</td><td>16</td><td>0</td><td>33.64</td><td>380.28</td><td>1743.41</td><td>36.16</td></tr>
+<tr><td>C5</td><td>32</td><td>0</td><td>16.60</td><td>405.02</td><td>2820.52</td><td>71.17</td></tr>
+<tr><td>C5</td><td>64</td><td>0</td><td>8.31</td><td>378.36</td><td>11403.23</td><td>133.37</td></tr>
+</tbody></table></div>
+<p>Baseline measurements generally use one repetition per point. TraceLab uses synthetic prompts matching recorded lengths. User TPS is mean per-request decode throughput. Results are client-measured, not profiler-derived.</p>
+</div>
+</template>
+<!-- moe-serving-group23:end -->
+
 <footer>
   CCL-Bench &mdash; Collaborative LLM Systems Benchmark &nbsp;|&nbsp;
   <!-- <a href="https://cornell.network/" target="_blank" rel="noopener">Cornell Systems &amp; Networking Lab</a> -->
@@ -785,6 +890,8 @@ function init() {
   }).join('');
 
   document.getElementById('lb-content').innerHTML = html;
+  const group23 = document.getElementById('moe-serving-group23');
+  if (group23) document.getElementById('lb-content').appendChild(group23.content.cloneNode(true));
   const afd = document.getElementById('afd-serving');
   if (afd) document.getElementById('lb-content').appendChild(afd.content.cloneNode(true));
   document.getElementById('lb-counts').textContent =
