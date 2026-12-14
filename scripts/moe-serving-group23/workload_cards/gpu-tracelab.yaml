@@ -1,0 +1,69 @@
+version: 1
+description: 'C1 baseline: online serving of Qwen3-30B-A3B on 4 A100 GPUs (one Perlmutter
+  node) with vLLM, tensor parallel only (TP=4, no expert parallelism). Workload: ShareGPT,
+  closed-loop concurrency sweep 1-256, 500 prompts, seed 0, --ignore-eos. See workloads/sharegpt/README.md.
+  Script: run.sh
+
+  '
+hf_url: https://huggingface.co/Qwen/Qwen3-30B-A3B
+trace_url: null
+contributor: Team 23 (Isha Patil, Tanisha Rajgor, Tab Hajamaideen, Anishka Raina)
+contact: tr433@cornell.edu
+workload:
+  model:
+    phase: serving
+    moe: true
+    granularity: layer
+    model_family: qwen3-30b-a3b
+    precision: bf16
+    epochs: 1
+    iteration: 3
+    model_arch:
+      num_params: 30500000000
+      num_params_embedding: 311164928
+      num_layers: 48
+      num_heads: 32
+      head_dim: 128
+  data:
+    batch_size: null
+    seq_len: 32768
+    input_len: 21339
+    output_len: 327
+    dataset: tracelab
+  hardware:
+    network_topo:
+      topology: slingshot
+      bandwidth_gbps:
+      - 200
+      - 2400
+    xpu_spec:
+      type: GPU
+      model: nvidia_a100
+      total_count: 4
+      count_per_node: 4
+    driver_version: null
+Model-executor:
+  framework:
+    name: vllm
+    compiler_tool_selection: plain_pytorch
+  model_plan_parallelization:
+    dp_replicate: 1
+    dp_shard: 1
+    tp: 4
+    pp: 1
+    cp: 1
+    ep: 1
+  communication_library:
+    name: NCCL
+    version: null
+    env:
+      NCCL_IB_QPS_PER_CONNECTION: null
+  protocol_selection:
+  - rocev2
+  - p2p
+metric_source:
+  traces:
+  - nsys
+  - json
+  metrics_specific_trace:
+  - communication_ratio, total_communication_time, total_kernel_time

@@ -1,0 +1,346 @@
+{
+  "rows": [
+    {
+      "run": "gpu/C3-sharegpt-qwen3-30b-a3b-4gpu",
+      "config": "C3",
+      "platform": "gpu",
+      "devices": 4,
+      "concurrency": 128,
+      "repeat": 0,
+      "model": "Qwen/Qwen3-30B-A3B",
+      "metrics": {
+        "client_system_tps": 4187.917505405174,
+        "client_request_throughput": 19.055390513091393,
+        "client_user_tps": 43.729229872719266,
+        "client_ttft_ms": 392.8779935091734,
+        "client_tpot_ms": 24.041755700931652,
+        "client_e2e_ms": 5125.1671253098175
+      },
+      "validation": {
+        "demo": false,
+        "completed": 500,
+        "failed": 0,
+        "decode_requests": 500,
+        "request_arrays_validated": true
+      },
+      "comparison": {
+        "model": "Qwen/Qwen3-30B-A3B",
+        "dataset": "sharegpt",
+        "phase": "sharegpt",
+        "precision": "bf16",
+        "devices": 4,
+        "num_prompts": 500,
+        "request_rate": "inf",
+        "burstiness": 1.0
+      },
+      "sha256": "6414f097dd01cd08467de26cfd49192b6d9408a33c3a7ed225a7daeb806b408f",
+      "source_commit": "af448325c1d18df2099348ed7d91da89e577c0f2",
+      "source_file": "results/gpu/C3-sharegpt-qwen3-30b-a3b-4gpu/c128_r0.json",
+      "source_repository": "https://github.com/tanisharajgor/cs5470-ep"
+    },
+    {
+      "run": "gpu/C3-sharegpt-qwen3-30b-a3b-4gpu",
+      "config": "C3",
+      "platform": "gpu",
+      "devices": 4,
+      "concurrency": 16,
+      "repeat": 0,
+      "model": "Qwen/Qwen3-30B-A3B",
+      "metrics": {
+        "client_system_tps": 1244.673897793635,
+        "client_request_throughput": 5.663374971760497,
+        "client_user_tps": 82.26378948866213,
+        "client_ttft_ms": 66.14975344622508,
+        "client_tpot_ms": 12.19480667970877,
+        "client_e2e_ms": 2723.4360305694863
+      },
+      "validation": {
+        "demo": false,
+        "completed": 500,
+        "failed": 0,
+        "decode_requests": 500,
+        "request_arrays_validated": true
+      },
+      "comparison": {
+        "model": "Qwen/Qwen3-30B-A3B",
+        "dataset": "sharegpt",
+        "phase": "sharegpt",
+        "precision": "bf16",
+        "devices": 4,
+        "num_prompts": 500,
+        "request_rate": "inf",
+        "burstiness": 1.0
+      },
+      "sha256": "0423d45e41f4d2334be223534bd09985954832fe0adc9e8212cc1067c78ddce9",
+      "source_commit": "af448325c1d18df2099348ed7d91da89e577c0f2",
+      "source_file": "results/gpu/C3-sharegpt-qwen3-30b-a3b-4gpu/c16_r0.json",
+      "source_repository": "https://github.com/tanisharajgor/cs5470-ep"
+    },
+    {
+      "run": "gpu/C3-sharegpt-qwen3-30b-a3b-4gpu",
+      "config": "C3",
+      "platform": "gpu",
+      "devices": 4,
+      "concurrency": 1,
+      "repeat": 0,
+      "model": "Qwen/Qwen3-30B-A3B",
+      "metrics": {
+        "client_system_tps": 171.0151472506319,
+        "client_request_throughput": 0.7781338601604902,
+        "client_user_tps": 174.22766382971133,
+        "client_ttft_ms": 30.44401442585513,
+        "client_tpot_ms": 5.739948498272055,
+        "client_e2e_ms": 1284.8545568888076
+      },
+      "validation": {
+        "demo": false,
+        "completed": 500,
+        "failed": 0,
+        "decode_requests": 500,
+        "request_arrays_validated": true
+      },
+      "comparison": {
+        "model": "Qwen/Qwen3-30B-A3B",
+        "dataset": "sharegpt",
+        "phase": "sharegpt",
+        "precision": "bf16",
+        "devices": 4,
+        "num_prompts": 500,
+        "request_rate": "inf",
+        "burstiness": 1.0
+      },
+      "sha256": "87f8ca3f6ae14b2a919302ba0ea0a8aaa437be611aa7de57d1919364a70483d2",
+      "source_commit": "af448325c1d18df2099348ed7d91da89e577c0f2",
+      "source_file": "results/gpu/C3-sharegpt-qwen3-30b-a3b-4gpu/c1_r0.json",
+      "source_repository": "https://github.com/tanisharajgor/cs5470-ep"
+    },
+    {
+      "run": "gpu/C3-sharegpt-qwen3-30b-a3b-4gpu",
+      "config": "C3",
+      "platform": "gpu",
+      "devices": 4,
+      "concurrency": 256,
+      "repeat": 0,
+      "model": "Qwen/Qwen3-30B-A3B",
+      "metrics": {
+        "client_system_tps": 5492.800902267765,
+        "client_request_throughput": 24.992723965618474,
+        "client_user_tps": 32.73624950890377,
+        "client_ttft_ms": 857.5539457458071,
+        "client_tpot_ms": 33.947569847988554,
+        "client_e2e_ms": 6655.030697492883
+      },
+      "validation": {
+        "demo": false,
+        "completed": 500,
+        "failed": 0,
+        "decode_requests": 500,
+        "request_arrays_validated": true
+      },
+      "comparison": {
+        "model": "Qwen/Qwen3-30B-A3B",
+        "dataset": "sharegpt",
+        "phase": "sharegpt",
+        "precision": "bf16",
+        "devices": 4,
+        "num_prompts": 500,
+        "request_rate": "inf",
+        "burstiness": 1.0
+      },
+      "sha256": "46ec6e298562c720b31a66990d44c10d0b5d8345517cbcbbc9d7cfc51dfb9c91",
+      "source_commit": "af448325c1d18df2099348ed7d91da89e577c0f2",
+      "source_file": "results/gpu/C3-sharegpt-qwen3-30b-a3b-4gpu/c256_r0.json",
+      "source_repository": "https://github.com/tanisharajgor/cs5470-ep"
+    },
+    {
+      "run": "gpu/C3-sharegpt-qwen3-30b-a3b-4gpu",
+      "config": "C3",
+      "platform": "gpu",
+      "devices": 4,
+      "concurrency": 2,
+      "repeat": 0,
+      "model": "Qwen/Qwen3-30B-A3B",
+      "metrics": {
+        "client_system_tps": 281.19428563433644,
+        "client_request_throughput": 1.2794585652406836,
+        "client_user_tps": 144.62396639218306,
+        "client_ttft_ms": 51.11088261380792,
+        "client_tpot_ms": 6.918467425165474,
+        "client_e2e_ms": 1562.1105692312121
+      },
+      "validation": {
+        "demo": false,
+        "completed": 500,
+        "failed": 0,
+        "decode_requests": 500,
+        "request_arrays_validated": true
+      },
+      "comparison": {
+        "model": "Qwen/Qwen3-30B-A3B",
+        "dataset": "sharegpt",
+        "phase": "sharegpt",
+        "precision": "bf16",
+        "devices": 4,
+        "num_prompts": 500,
+        "request_rate": "inf",
+        "burstiness": 1.0
+      },
+      "sha256": "a13b3af81a98ecd05ba3f5b14a59c23454edfb6c4dab70d08526edf978345083",
+      "source_commit": "af448325c1d18df2099348ed7d91da89e577c0f2",
+      "source_file": "results/gpu/C3-sharegpt-qwen3-30b-a3b-4gpu/c2_r0.json",
+      "source_repository": "https://github.com/tanisharajgor/cs5470-ep"
+    },
+    {
+      "run": "gpu/C3-sharegpt-qwen3-30b-a3b-4gpu",
+      "config": "C3",
+      "platform": "gpu",
+      "devices": 4,
+      "concurrency": 32,
+      "repeat": 0,
+      "model": "Qwen/Qwen3-30B-A3B",
+      "metrics": {
+        "client_system_tps": 2001.005049878624,
+        "client_request_throughput": 9.104747788105271,
+        "client_user_tps": 68.39614734298888,
+        "client_ttft_ms": 88.99225577292964,
+        "client_tpot_ms": 14.762537311593908,
+        "client_e2e_ms": 3266.9863441074267
+      },
+      "validation": {
+        "demo": false,
+        "completed": 500,
+        "failed": 0,
+        "decode_requests": 500,
+        "request_arrays_validated": true
+      },
+      "comparison": {
+        "model": "Qwen/Qwen3-30B-A3B",
+        "dataset": "sharegpt",
+        "phase": "sharegpt",
+        "precision": "bf16",
+        "devices": 4,
+        "num_prompts": 500,
+        "request_rate": "inf",
+        "burstiness": 1.0
+      },
+      "sha256": "63b4524a2238d728393daf171f60e0728998e9ecd8f6ac6f3d526a3c4395a19d",
+      "source_commit": "af448325c1d18df2099348ed7d91da89e577c0f2",
+      "source_file": "results/gpu/C3-sharegpt-qwen3-30b-a3b-4gpu/c32_r0.json",
+      "source_repository": "https://github.com/tanisharajgor/cs5470-ep"
+    },
+    {
+      "run": "gpu/C3-sharegpt-qwen3-30b-a3b-4gpu",
+      "config": "C3",
+      "platform": "gpu",
+      "devices": 4,
+      "concurrency": 4,
+      "repeat": 0,
+      "model": "Qwen/Qwen3-30B-A3B",
+      "metrics": {
+        "client_system_tps": 472.3865357355192,
+        "client_request_throughput": 2.149400006076729,
+        "client_user_tps": 121.57789826641225,
+        "client_ttft_ms": 52.44572415063158,
+        "client_tpot_ms": 8.237160506421919,
+        "client_e2e_ms": 1850.1385899758898
+      },
+      "validation": {
+        "demo": false,
+        "completed": 500,
+        "failed": 0,
+        "decode_requests": 500,
+        "request_arrays_validated": true
+      },
+      "comparison": {
+        "model": "Qwen/Qwen3-30B-A3B",
+        "dataset": "sharegpt",
+        "phase": "sharegpt",
+        "precision": "bf16",
+        "devices": 4,
+        "num_prompts": 500,
+        "request_rate": "inf",
+        "burstiness": 1.0
+      },
+      "sha256": "ef7a808aee2a532a66509130ee11f72a742513441227982e3bcf1f841dd46e69",
+      "source_commit": "af448325c1d18df2099348ed7d91da89e577c0f2",
+      "source_file": "results/gpu/C3-sharegpt-qwen3-30b-a3b-4gpu/c4_r0.json",
+      "source_repository": "https://github.com/tanisharajgor/cs5470-ep"
+    },
+    {
+      "run": "gpu/C3-sharegpt-qwen3-30b-a3b-4gpu",
+      "config": "C3",
+      "platform": "gpu",
+      "devices": 4,
+      "concurrency": 64,
+      "repeat": 0,
+      "model": "Qwen/Qwen3-30B-A3B",
+      "metrics": {
+        "client_system_tps": 3037.2405900708272,
+        "client_request_throughput": 13.81971002325471,
+        "client_user_tps": 55.166878792036556,
+        "client_ttft_ms": 146.97208781167865,
+        "client_tpot_ms": 18.845022729725436,
+        "client_e2e_ms": 4003.4423464527354
+      },
+      "validation": {
+        "demo": false,
+        "completed": 500,
+        "failed": 0,
+        "decode_requests": 500,
+        "request_arrays_validated": true
+      },
+      "comparison": {
+        "model": "Qwen/Qwen3-30B-A3B",
+        "dataset": "sharegpt",
+        "phase": "sharegpt",
+        "precision": "bf16",
+        "devices": 4,
+        "num_prompts": 500,
+        "request_rate": "inf",
+        "burstiness": 1.0
+      },
+      "sha256": "5923c74a7c35702b833353e6841b384d850687b4014d3e0e9b677ed1459f7997",
+      "source_commit": "af448325c1d18df2099348ed7d91da89e577c0f2",
+      "source_file": "results/gpu/C3-sharegpt-qwen3-30b-a3b-4gpu/c64_r0.json",
+      "source_repository": "https://github.com/tanisharajgor/cs5470-ep"
+    },
+    {
+      "run": "gpu/C3-sharegpt-qwen3-30b-a3b-4gpu",
+      "config": "C3",
+      "platform": "gpu",
+      "devices": 4,
+      "concurrency": 8,
+      "repeat": 0,
+      "model": "Qwen/Qwen3-30B-A3B",
+      "metrics": {
+        "client_system_tps": 783.502844274347,
+        "client_request_throughput": 3.5650063895709585,
+        "client_user_tps": 102.07219917901095,
+        "client_ttft_ms": 59.04108872031793,
+        "client_tpot_ms": 9.81847550718545,
+        "client_e2e_ms": 2203.755806916859
+      },
+      "validation": {
+        "demo": false,
+        "completed": 500,
+        "failed": 0,
+        "decode_requests": 500,
+        "request_arrays_validated": true
+      },
+      "comparison": {
+        "model": "Qwen/Qwen3-30B-A3B",
+        "dataset": "sharegpt",
+        "phase": "sharegpt",
+        "precision": "bf16",
+        "devices": 4,
+        "num_prompts": 500,
+        "request_rate": "inf",
+        "burstiness": 1.0
+      },
+      "sha256": "bcfaeb8ce3ddbadb560076df73adcd8124c7aca89371507251d0ecf1327a99da",
+      "source_commit": "af448325c1d18df2099348ed7d91da89e577c0f2",
+      "source_file": "results/gpu/C3-sharegpt-qwen3-30b-a3b-4gpu/c8_r0.json",
+      "source_repository": "https://github.com/tanisharajgor/cs5470-ep"
+    }
+  ]
+}
