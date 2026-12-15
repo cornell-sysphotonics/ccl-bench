@@ -5,7 +5,7 @@ description: 'C3 decode-focused synthetic profiling of Qwen3-30B-A3B on four Clo
   XProf. Runtime: vLLM 0.35.0, PyTorch 2.12.1+cu130, JAX 0.11.2. Maximum model length
   4096, maximum sequences 256, prefix caching disabled.'
 hf_url: https://huggingface.co/Qwen/Qwen3-30B-A3B
-trace_url: gs://cs5470-fa26-team23-data/traces/tpu/C3-profile-qwen3-30b-a3b-4tpu/decode-bs64/profile/plugins/profile/2026_12_14_06_16_54/ip223-v6e-scan.trace.json.gz
+trace_url: https://github.com/ipatil42/ccl-bench/tree/group23-tpu-profiling/trace_collection/Team23-TPU-Profiling/decode-bs64
 contributor: Team 23 (Isha Patil, Tanisha Rajgor, Tab Hajamaideen, Anishka Raina)
 contact: tr433@cornell.edu
 workload:
@@ -28,7 +28,7 @@ workload:
     seq_len: 22
     input_len: 8
     output_len: 14
-    dataset: synthetic
+    dataset: random
   hardware:
     network_topo:
       topology: torus

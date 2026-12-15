@@ -1,0 +1,81 @@
+{
+  "args": {
+    "config": "C3",
+    "platform": "tpu",
+    "devices": 4,
+    "model": "Qwen/Qwen3-30B-A3B",
+    "workload": "sharegpt",
+    "dataset_path": "/home/ishapatil/data/ShareGPT_V3_unfiltered_cleaned_split.json",
+    "concurrency": [
+      256,
+      128,
+      64,
+      32,
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "num_prompts": 500,
+    "reps": 1,
+    "name": null,
+    "port": 8000,
+    "startup_timeout": 3600,
+    "skip_existing": false,
+    "no_warmup": false,
+    "extra_server_args": "--profiler-config '{\"profiler\": \"torch\", \"torch_profiler_dir\": \"/home/ishapatil/cs5470-ep/traces/tpu/C3-profile-qwen3-30b-a3b-4tpu/_profiler\"}'",
+    "server_env": {},
+    "c4_layout": null,
+    "profile": null,
+    "profile_prompts": null,
+    "dry_run": false
+  },
+  "windows": [
+    "prefill-bs16",
+    "decode-bs64"
+  ],
+  "profiler_mode": "config",
+  "shapes": {
+    "prefill": [
+      512,
+      1
+    ],
+    "decode": [
+      8,
+      14
+    ]
+  },
+  "server_cmd": [
+    "vllm",
+    "serve",
+    "Qwen/Qwen3-30B-A3B",
+    "--tensor-parallel-size",
+    "4",
+    "--enable-expert-parallel",
+    "--max-model-len",
+    "4096",
+    "--max-num-seqs",
+    "256",
+    "--no-enable-prefix-caching",
+    "--generation-config",
+    "vllm",
+    "--port",
+    "8000",
+    "--profiler-config",
+    "{\"profiler\": \"torch\", \"torch_profiler_dir\": \"/home/ishapatil/cs5470-ep/traces/tpu/C3-profile-qwen3-30b-a3b-4tpu/_profiler\"}"
+  ],
+  "server_env": {},
+  "hostname": "ip223-v6e-scan",
+  "vllm": "0.35.0",
+  "torch": "2.12.1+cu130",
+  "cuda": "13.0",
+  "nccl": "2.29.7",
+  "jax": "0.11.2",
+  "devices": [
+    "TPU_0(process=0,(0,0,0,0))",
+    "TPU_1(process=0,(1,0,0,0))",
+    "TPU_2(process=0,(0,1,0,0))",
+    "TPU_3(process=0,(1,1,0,0))"
+  ]
+}
