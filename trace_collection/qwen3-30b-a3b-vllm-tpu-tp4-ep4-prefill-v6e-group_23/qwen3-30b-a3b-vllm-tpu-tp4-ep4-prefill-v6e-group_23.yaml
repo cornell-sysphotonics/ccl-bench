@@ -1,0 +1,70 @@
+version: 1
+description: 'C3 prefill-focused synthetic profiling of Qwen3-30B-A3B on four Cloud
+  TPU v6e chips using vLLM with tpu-inference and JAX/XLA. TP=4, EP=4, concurrency=16,
+  input length=512, observed output length=1. Device-level profiling collected using
+  XProf. Runtime: vLLM 0.35.0, PyTorch 2.12.1+cu130, JAX 0.11.2. Maximum model length
+  4096, maximum sequences 256, prefix caching disabled.'
+hf_url: https://huggingface.co/Qwen/Qwen3-30B-A3B
+trace_url: https://github.com/ipatil42/ccl-bench/tree/group23-tpu-profiling/trace_collection/Team23-TPU-Profiling/prefill-bs16
+contributor: Team 23 (Isha Patil, Tanisha Rajgor, Tab Hajamaideen, Anishka Raina)
+contact: tr433@cornell.edu
+workload:
+  model:
+    phase: serving
+    moe: true
+    granularity: layer
+    model_family: qwen3-30b-a3b
+    precision: bf16
+    epochs: 1
+    iteration: 1
+    model_arch:
+      num_params: 30500000000
+      num_params_embedding: 311164928
+      num_layers: 48
+      num_heads: 32
+      head_dim: 128
+  data:
+    batch_size: 16
+    seq_len: 513
+    input_len: 512
+    output_len: 1
+    dataset: random
+  hardware:
+    network_topo:
+      topology: torus
+      bandwidth_gbps:
+      - N/A
+      - 3584
+    xpu_spec:
+      type: TPU
+      model: tpu_v6e
+      total_count: 4
+      count_per_node: 4
+    driver_version: null
+Model-executor:
+  framework:
+    name: vllm
+    compiler_tool_selection: xla
+    version: 0.35.0
+  model_plan_parallelization:
+    dp_replicate: 1
+    dp_shard: 1
+    tp: 4
+    pp: 1
+    cp: 1
+    ep: 4
+  communication_library:
+    name: xla
+    version: JAX 0.11.2
+    env:
+      PJRT_DEVICE: TPU
+  protocol_selection:
+  - xla_collectives
+  - ici
+metric_source:
+  traces:
+  - json_tpu
+  - json
+  metrics_specific_trace:
+  - communication_trace
+  - kernel_trace

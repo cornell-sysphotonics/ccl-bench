@@ -1,0 +1,5 @@
+XProf trace:
+gs://cs5470-fa26-team23-data/traces/tpu/C3-profile-qwen3-30b-a3b-4tpu/decode-bs64/profile/plugins/profile/2026_12_14_06_16_54/ip223-v6e-scan.trace.json.gz
+
+Raw XPlane:
+gs://cs5470-fa26-team23-data/traces/tpu/C3-profile-qwen3-30b-a3b-4tpu/decode-bs64/profile/plugins/profile/2026_12_14_06_16_54/ip223-v6e-scan.xplane.pb
